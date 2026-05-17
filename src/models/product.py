@@ -1,0 +1,38 @@
+from src.models.exceptions import NegativePriceError, InsufficientStockError, ValidationError
+class Product:
+
+    def __init__(self, name, price, quantity):
+        if price < 0:
+            raise NegativePriceError("Цена не может быть отрицательной")
+        self.name = name
+        self.price = price
+        self.quantity = quantity
+
+    def take_from_stock(self, amount):
+        if amount > self.quantity:
+            raise InsufficientStockError(
+                f"Товара недостаточно. На складе: {self.quantity}, требуется: {amount}"
+            )
+        self.quantity -= amount
+
+    def __str__(self):
+        return 'Товар: ' + self.name + ', Цена: ' + str(self.price) + ' руб., Количество: ' + str(self.quantity)
+
+    def __repr__(self):
+        return f"Product('{self.name}', {self.price}, {self.quantity})"
+
+    def __lt__(self, other):
+        if not isinstance(other, Product):
+            return NotImplemented
+        return self.price < other.price
+
+    def __eq__(self, other):
+        if not isinstance(other, Product):
+            return False
+        return self.name == other.name and self.price == other.price
+
+    def set_price(self, price):
+        if price < 0:
+            raise ValidationError("Цена не может быть отрицательной")
+        self.price = price
+
