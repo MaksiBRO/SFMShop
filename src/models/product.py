@@ -36,3 +36,8 @@ class Product:
             raise ValidationError("Цена не может быть отрицательной")
         self.price = price
 
+    def apply_discount(self, discount_rate):
+        if not 0 <= discount_rate <= 1:
+            raise ValidationError("Скидка должна быть от 0 до 1")
+        self.price = round(self.price * (1 - discount_rate), 2)
+        return self.price
